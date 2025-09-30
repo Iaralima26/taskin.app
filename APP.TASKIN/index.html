@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>TASKIN - App (protótipo)</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#EF5007">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="app" aria-live="polite">
+    <!-- LOGIN -->
+    <section id="tela-login" class="screen active" aria-labelledby="login-title">
+      <div class="auth-wrap">
+        <div class="logo-circle">
+          <img src="./assets/images/logo.png" alt="logo TASKIN">
+        </div>
+
+        <h1 id="login-title" class="title">Bem-vindo ao <span class="brand-inline">TASKIN</span></h1>
+        <p class="sub">Encontre e contrate profissionais de confiança.</p>
+
+        <div class="input-row">
+          <span class="material-icons input-icon">email</span>
+          <input id="login-email" type="email" placeholder="E-mail" autocomplete="email" aria-label="E-mail">
+        </div>
+
+        <div class="input-row">
+          <span class="material-icons input-icon">lock</span>
+          <input id="login-password" type="password" placeholder="Senha" autocomplete="current-password" aria-label="Senha">
+          <button class="icon-btn small" id="toggle-login-pass" aria-label="Mostrar senha" title="Mostrar senha">
+            <span class="material-icons">visibility</span>
+          </button>
+        </div>
+
+        <button id="btn-login" class="btn btn-primary full">Entrar</button>
+
+        <div class="row small-gap">
+          <button id="btn-guest" class="btn btn-ghost">Entrar como visitante</button>
+          <button id="btn-recover" class="btn btn-link">Esqueci a senha</button>
+        </div>
+
+        <p class="muted">Ainda não tem conta? <a href="#" data-target="tela-cadastro" class="nav-link">Criar conta</a></p>
+      </div>
+    </section>
+
+    <!-- CADASTRO -->
+    <section id="tela-cadastro" class="screen" aria-labelledby="cad-title">
+      <header class="app-bar">
+        <button class="back" data-target="tela-login" aria-label="Voltar"><span class="material-icons">arrow_back</span></button>
+        <h3 id="cad-title">Cadastro</h3>
+      </header>
+      <div class="content">
+        <div class="card card-form">
+          <label class="label">Nome completo</label>
+          <div class="input-row">
+            <span class="material-icons input-icon">person</span>
+            <input id="cad-name" type="text" placeholder="Nome completo" aria-label="Nome completo">
+          </div>
+
+          <label class="label">E-mail</label>
+          <div class="input-row">
+            <span class="material-icons input-icon">email</span>
+            <input id="cad-email" type="email" placeholder="E-mail" aria-label="E-mail">
+          </div>
+
+          <label class="label">Senha</label>
+          <div class="input-row">
+            <span class="material-icons input-icon">lock</span>
+            <input id="cad-password" type="password" placeholder="Senha (mín. 6 caracteres)" aria-label="Senha">
+            <button class="icon-btn small" id="toggle-cad-pass" aria-label="Mostrar senha"><span class="material-icons">visibility</span></button>
+          </div>
+
+          <button id="btn-cad" class="btn btn-primary full">Criar conta</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOME -->
+    <section id="tela-principal" class="screen" aria-labelledby="home-title">
+      <header class="app-bar app-bar-home">
+        <h2 id="home-title" class="brand">TASKIN</h2>
+        <nav class="top-nav" aria-label="Top actions">
+          <button class="icon-btn" data-target="tela-chat" title="Chat"><span class="material-icons">chat</span></button>
+          <button class="icon-btn" data-target="tela-perfil" title="Perfil"><span class="material-icons">account_circle</span></button>
+        </nav>
+      </header>
+
+      <div class="content scrollable">
+        <div class="hero-card">
+          <img src="./assets/images/baner-bg.png" alt="banner TASKIN">
+          <div class="hero-text">Procure serviços perto de você</div>
+        </div>
+
+        <section class="section">
+          <h3>Categorias</h3>
+          <div class="categories-row" id="cat-row" aria-label="Categorias"></div>
+        </section>
+
+        <section class="section">
+          <h3>Profissionais</h3>
+          <div id="pro-list" class="pro-list" aria-label="Lista de profissionais"></div>
+        </section>
+
+        <section class="section small">
+          <h3>Ofertas rápidas</h3>
+          <p class="muted">Promoções e destaques para você</p>
+        </section>
+      </div>
+
+      <nav class="bottom-bar" role="navigation" aria-label="Barra inferior">
+        <button class="tab active" data-target="tela-principal"><span class="material-icons">home</span><span class="tab-text">Home</span></button>
+        <button class="tab" data-target="tela-categorias"><span class="material-icons">category</span><span class="tab-text">Categorias</span></button>
+        <button class="tab" data-target="tela-pagamento"><span class="material-icons">payment</span><span class="tab-text">Pagamento</span></button>
+        <button class="tab" data-target="tela-perfil"><span class="material-icons">person</span><span class="tab-text">Perfil</span></button>
+      </nav>
+    </section>
+
+    <!-- CATEGORIAS -->
+    <section id="tela-categorias" class="screen">
+      <header class="app-bar">
+        <button class="back" data-target="tela-principal" aria-label="Voltar"><span class="material-icons">arrow_back</span></button>
+        <h3>Categorias</h3>
+      </header>
+      <div class="content">
+        <div id="categories-grid" class="categories-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- PROFISSIONAL -->
+    <section id="tela-profissional" class="screen">
+      <header class="app-bar">
+        <button class="back" data-target="tela-principal" aria-label="Voltar"><span class="material-icons">arrow_back</span></button>
+        <h3>Profissional</h3>
+      </header>
+      <div class="content">
+        <div class="card pro-detail">
+          <img id="pro-avatar" src="./assets/images/tela01.png" alt="foto do profissional" class="avatar">
+          <div class="pro-main">
+            <h3 id="pro-name">Nome Profissional</h3>
+            <p id="pro-desc" class="muted">Descrição curta do profissional.</p>
+            <div class="row gap">
+              <button id="btn-contact" class="btn btn-primary"><span class="material-icons">chat</span> Contatar</button>
+              <button id="btn-hire" class="btn btn-outline"><span class="material-icons">how_to_reg</span> Contratar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGAMENTO -->
+    <section id="tela-pagamento" class="screen">
+      <header class="app-bar">
+        <button class="back" data-target="tela-principal" aria-label="Voltar"><span class="material-icons">arrow_back</span></button>
+        <h3>Pagamento</h3>
+      </header>
+      <div class="content">
+        <form id="payment-form" class="card">
+          <label>Nome no cartão</label>
+          <input id="card-name" type="text" autocomplete="cc-name">
+          <label>Nº do cartão</label>
+          <input id="card-number" type="text" maxlength="19" placeholder="4242 4242 4242 4242" inputmode="numeric" autocomplete="cc-number">
+          <div class="row">
+            <input id="card-exp" placeholder="MM/AA" autocomplete="cc-exp">
+            <input id="card-cvv" placeholder="CVV" maxlength="4" autocomplete="cc-csc">
+          </div>
+          <button class="btn btn-primary" type="submit">Pagar</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PERFIL -->
+    <section id="tela-perfil" class="screen">
+      <header class="app-bar">
+        <button class="back" data-target="tela-principal" aria-label="Voltar"><span class="material-icons">arrow_back</span></button>
+        <h3>Perfil</h3>
+      </header>
+      <div class="content">
+        <div class="card">
+          <label>Nome</label>
+          <input id="profile-name" type="text" placeholder="Seu nome">
+          <label>E-mail</label>
+          <input id="profile-email" type="email" disabled>
+          <label>Telefone</label>
+          <input id="profile-phone" type="tel">
+          <button id="save-profile" class="btn btn-primary">Salvar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO / CONTRATAR -->
+    <section id="tela-contato" class="screen">
+      <header class="app-bar">
+        <button class="back" data-target="tela-profissional" aria-label="Voltar"><span class="material-icons">arrow_back</span></button>
+        <h3>Contato</h3>
+      </header>
+      <div class="content">
+        <div class="card">
+          <label>Sua proposta</label>
+          <textarea id="hire-message" placeholder="Descreva sua proposta..."></textarea>
+          <div class="row">
+            <button id="send-hire" class="btn btn-primary">Enviar proposta</button>
+            <button class="btn btn-outline" data-target="tela-profissional">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAT -->
+    <section id="tela-chat" class="screen">
+      <header class="app-bar">
+        <button class="back" data-target="tela-principal" aria-label="Voltar"><span class="material-icons">arrow_back</span></button>
+        <h3>Chat</h3>
+      </header>
+      <div class="content chat-wrap">
+        <ul id="chat-messages" class="chat-messages" aria-live="polite"></ul>
+        <div class="chat-input">
+          <input id="chat-text" placeholder="Digite uma mensagem..." aria-label="Mensagem">
+          <button id="chat-send" class="btn btn-primary" aria-label="Enviar mensagem"><span class="material-icons">send</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- AJUDA -->
+    <section id="tela-sobre" class="screen">
+      <header class="app-bar">
+        <button class="back" data-target="tela-principal" aria-label="Voltar"><span class="material-icons">arrow_back</span></button>
+        <h3>Ajuda</h3>
+      </header>
+      <div class="content">
+        <div class="card">
+          <h4>Sobre</h4>
+          <p>Protótipo TASKIN — versão web/app. Substitua imagens pelo original para fidelidade total.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+  <script>
+    if('serviceWorker' in navigator){
+      navigator.serviceWorker.register('service-worker.js').catch(()=>{/* ignore */});
+    }
+  </script>
+</body>
+</html>
